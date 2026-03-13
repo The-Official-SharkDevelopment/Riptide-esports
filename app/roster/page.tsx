@@ -71,13 +71,7 @@ export default function RosterPage() {
                 <Button
                   variant="outline"
                   className="h-8 w-full text-xs"
-                  onClick={() => {
-                    if (typeof window !== "undefined") {
-                      window.location.href = `/players/${encodeURIComponent(
-                        player.tracker_username,
-                      )}`;
-                    }
-                  }}
+                  href={`/players/${encodeURIComponent(player.tracker_username)}`}
                 >
                   View Profile & Stats
                 </Button>

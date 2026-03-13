@@ -1,10 +1,15 @@
-import { ButtonHTMLAttributes, ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import { cn } from "@/lib/cn";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+type CommonProps = {
   variant?: "primary" | "outline" | "ghost";
+  className?: string;
   children: ReactNode;
-}
+};
+
+export type ButtonProps =
+  | (CommonProps & { href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>)
+  | (CommonProps & { href: string } & AnchorHTMLAttributes<HTMLAnchorElement>);
 
 export function Button({ variant = "primary", className, children, ...props }: ButtonProps) {
   const base =
@@ -18,8 +23,19 @@ export function Button({ variant = "primary", className, children, ...props }: B
     ghost: "text-slate-200 hover:bg-slate-800/70",
   };
 
+  const mergedClassName = cn(base, variants[variant], className);
+
+  if ("href" in props && typeof props.href === "string") {
+    const { href, ...anchorProps } = props;
+    return (
+      <a href={href} className={mergedClassName} {...anchorProps}>
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <button className={cn(base, variants[variant], className)} {...props}>
+    <button className={mergedClassName} {...props}>
       {children}
     </button>
   );

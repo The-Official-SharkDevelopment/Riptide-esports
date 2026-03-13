@@ -52,14 +52,11 @@ export function DiscordSection() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Button
-              as-child={false}
               variant="primary"
               className="px-6"
-              onClick={() => {
-                if (inviteUrl !== "#") {
-                  window.open(inviteUrl, "_blank");
-                }
-              }}
+              href={inviteUrl}
+              target="_blank"
+              rel="noreferrer"
             >
               Join Discord
             </Button>

@@ -1,0 +1,48 @@
+{
+  "pages": {
+    "/_not-found": [
+      "static/chunks/webpack-868289a30d7ce303.js",
+      "static/chunks/fd9d1056-d50f9ead98c37034.js",
+      "static/chunks/69-71426ec560e5e0ae.js",
+      "static/chunks/main-app-01f3a814beee6d1e.js",
+      "static/chunks/app/_not-found-3b2f4337a88684a2.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-868289a30d7ce303.js",
+      "static/chunks/fd9d1056-d50f9ead98c37034.js",
+      "static/chunks/69-71426ec560e5e0ae.js",
+      "static/chunks/main-app-01f3a814beee6d1e.js",
+      "static/css/fe4aad990340c63c.css",
+      "static/chunks/app/layout-da8f77bd1bbe066c.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-868289a30d7ce303.js",
+      "static/chunks/fd9d1056-d50f9ead98c37034.js",
+      "static/chunks/69-71426ec560e5e0ae.js",
+      "static/chunks/main-app-01f3a814beee6d1e.js",
+      "static/chunks/app/page-9fb809615752514c.js"
+    ],
+    "/roster/page": [
+      "static/chunks/webpack-868289a30d7ce303.js",
+      "static/chunks/fd9d1056-d50f9ead98c37034.js",
+      "static/chunks/69-71426ec560e5e0ae.js",
+      "static/chunks/main-app-01f3a814beee6d1e.js",
+      "static/chunks/app/roster/page-4b635917ef712c5f.js"
+    ],
+    "/admin/page": [
+      "static/chunks/webpack-868289a30d7ce303.js",
+      "static/chunks/fd9d1056-d50f9ead98c37034.js",
+      "static/chunks/69-71426ec560e5e0ae.js",
+      "static/chunks/main-app-01f3a814beee6d1e.js",
+      "static/chunks/app/admin/page-a30933f616687437.js"
+    ],
+    "/players/[username]/page": [
+      "static/chunks/webpack-868289a30d7ce303.js",
+      "static/chunks/fd9d1056-d50f9ead98c37034.js",
+      "static/chunks/69-71426ec560e5e0ae.js",
+      "static/chunks/main-app-01f3a814beee6d1e.js",
+      "static/chunks/676-d2d744a6f481a65d.js",
+      "static/chunks/app/players/[username]/page-b63eb8ef30fff6dc.js"
+    ]
+  }
+}

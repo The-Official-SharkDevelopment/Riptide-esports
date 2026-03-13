@@ -54,39 +54,14 @@ export default function HomePage() {
             </p>
 
             <div className="flex flex-wrap gap-3">
-              <Button
-                variant="primary"
-                className="group px-6"
-                onClick={() => {
-                  if (typeof window !== "undefined") {
-                    window.location.href = "#apply";
-                  }
-                }}
-              >
+              <Button variant="primary" className="group px-6" href="#apply">
                 Join Team
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Button>
-              <Button
-                variant="outline"
-                className="px-6"
-                onClick={() => {
-                  if (typeof window !== "undefined") {
-                    window.location.href = "/roster";
-                  }
-                }}
-              >
+              <Button variant="outline" className="px-6" href="/roster">
                 View Roster
               </Button>
-              <Button
-                variant="ghost"
-                className="px-5"
-                onClick={() => {
-                  if (typeof window !== "undefined") {
-                    const el = document.getElementById("discord");
-                    el?.scrollIntoView({ behavior: "smooth" });
-                  }
-                }}
-              >
+              <Button variant="ghost" className="px-5" href="#discord">
                 Join Discord
               </Button>
             </div>
@@ -195,11 +170,7 @@ export default function HomePage() {
             <Button
               variant="outline"
               className="hidden border-cyan-400/60 text-xs md:inline-flex"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.location.href = "/roster";
-                }
-              }}
+              href="/roster"
             >
               View full roster
             </Button>
@@ -231,13 +202,7 @@ export default function HomePage() {
                   <Button
                     variant="ghost"
                     className="mt-3 h-8 px-0 text-xs text-cyan-300"
-                    onClick={() => {
-                      if (typeof window !== "undefined") {
-                        window.location.href = `/players/${encodeURIComponent(
-                          player.tracker_username,
-                        )}`;
-                      }
-                    }}
+                    href={`/players/${encodeURIComponent(player.tracker_username)}`}
                   >
                     View player stats
                   </Button>

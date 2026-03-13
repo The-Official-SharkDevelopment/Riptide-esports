@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { getValorantStats, getFortniteStats, getCODStats } from "@/lib/trackerAPI";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import nextDynamic from "next/dynamic";
+import type { OverviewDatum } from "@/components/PlayerOverviewChart";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +10,11 @@ interface PlayerStatsPageProps {
   params: { username: string };
   searchParams?: { game?: string };
 }
+
+const PlayerOverviewChart = nextDynamic(
+  () => import("@/components/PlayerOverviewChart").then((m) => m.PlayerOverviewChart),
+  { ssr: false },
+);
 
 async function getStats(username: string, game: string | undefined) {
   const gameKey = (game || "valorant").toLowerCase();
@@ -64,7 +70,7 @@ export default async function PlayerStatsPage({ params, searchParams }: PlayerSt
     stats.matches?.value ?? stats.matchesPlayed?.value ?? stats.gamesPlayed?.value ?? null;
   const wins = stats.wins?.value ?? null;
 
-  const chartData = [
+  const chartData: OverviewDatum[] = [
     { name: "K/D", value: kd ?? 0 },
     { name: "Win %", value: winRate ?? 0 },
     { name: "Matches", value: matches ?? 0 },
@@ -131,22 +137,7 @@ export default async function PlayerStatsPage({ params, searchParams }: PlayerSt
               <CardDescription>Relative comparison of key metrics.</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="h-64">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={chartData}>
-                    <XAxis dataKey="name" stroke="#64748b" />
-                    <YAxis stroke="#64748b" />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: "#020617",
-                        borderColor: "#1e293b",
-                        fontSize: 12,
-                      }}
-                    />
-                    <Bar dataKey="value" fill="#22d3ee" radius={[6, 6, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
+              <PlayerOverviewChart data={chartData} />
             </CardContent>
           </Card>
 
