@@ -1,0 +1,20 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="riptideGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="50%" stop-color="#0ea5e9" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="104" height="104" rx="24" fill="#020617" />
+  <path
+    d="M30 80C34 68 45 52 63 48C77 45 88 49 94 54C87 39 74 30 58 30C43 30 31 39 26 53C22 65 24 74 30 80Z"
+    fill="url(#riptideGradient)"
+  />
+  <path
+    d="M40 86C47 77 56 72 66 72C76 72 84 76 90 82C83 89 73 94 62 94C53 94 45 91 40 86Z"
+    fill="#0f172a"
+  />
+  <circle cx="84" cy="40" r="6" fill="#e5e7eb" />
+</svg>
+
